@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: hsl(var(--primary));
+  --color-primary-light: hsl(var(--primary-light));
+  --color-primary-dark: hsl(var(--primary-dark));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========== BASE LIGHT ========== */
+:root {
+  --background: 30 20% 96%;
+  --foreground: 20 14% 10%;
+  --muted: 30 15% 90%;
+  --muted-foreground: 20 10% 45%;
+  --card: 30 20% 99%;
+  --card-foreground: 20 14% 10%;
+  --border: 30 15% 85%;
+}
+
+/* ========== BASE DARK ========== */
+.dark {
+  --background: 20 10% 6%;
+  --foreground: 30 20% 94%;
+  --muted: 20 10% 12%;
+  --muted-foreground: 30 10% 60%;
+  --card: 20 10% 9%;
+  --card-foreground: 30 20% 94%;
+  --border: 20 10% 16%;
+}
+
+/* ========== AMBER (default) ========== */
+:root {
+  --primary: 38 92% 50%;
+  --primary-light: 38 92% 90%;
+  --primary-dark: 38 92% 35%;
+  --primary-foreground: 0 0% 0%;
+}
+.dark {
+  --primary: 38 92% 60%;
+  --primary-light: 38 92% 18%;
+  --primary-dark: 38 92% 72%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== BLUE ========== */
+:root[data-color="blue"] {
+  --primary: 221 83% 53%;
+  --primary-light: 221 83% 93%;
+  --primary-dark: 221 83% 38%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="blue"] {
+  --primary: 217 91% 65%;
+  --primary-light: 221 83% 20%;
+  --primary-dark: 221 83% 75%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== GREEN ========== */
+:root[data-color="green"] {
+  --primary: 142 71% 45%;
+  --primary-light: 142 71% 90%;
+  --primary-dark: 142 71% 30%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="green"] {
+  --primary: 142 71% 55%;
+  --primary-light: 142 71% 18%;
+  --primary-dark: 142 71% 70%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== PURPLE ========== */
+:root[data-color="purple"] {
+  --primary: 271 81% 56%;
+  --primary-light: 271 81% 92%;
+  --primary-dark: 271 81% 40%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="purple"] {
+  --primary: 271 81% 68%;
+  --primary-light: 271 81% 18%;
+  --primary-dark: 271 81% 78%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== ROSE ========== */
+:root[data-color="rose"] {
+  --primary: 330 81% 60%;
+  --primary-light: 330 81% 92%;
+  --primary-dark: 330 81% 42%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="rose"] {
+  --primary: 330 81% 70%;
+  --primary-light: 330 81% 18%;
+  --primary-dark: 330 81% 80%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== ORANGE ========== */
+:root[data-color="orange"] {
+  --primary: 24 95% 53%;
+  --primary-light: 24 95% 91%;
+  --primary-dark: 24 95% 37%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="orange"] {
+  --primary: 24 95% 63%;
+  --primary-light: 24 95% 18%;
+  --primary-dark: 24 95% 75%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== RED ========== */
+:root[data-color="red"] {
+  --primary: 0 84% 60%;
+  --primary-light: 0 84% 93%;
+  --primary-dark: 0 84% 42%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="red"] {
+  --primary: 0 84% 68%;
+  --primary-light: 0 84% 18%;
+  --primary-dark: 0 84% 78%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== TEAL ========== */
+:root[data-color="teal"] {
+  --primary: 174 62% 47%;
+  --primary-light: 174 62% 90%;
+  --primary-dark: 174 62% 32%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="teal"] {
+  --primary: 174 62% 58%;
+  --primary-light: 174 62% 16%;
+  --primary-dark: 174 62% 70%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== INDIGO ========== */
+:root[data-color="indigo"] {
+  --primary: 239 84% 67%;
+  --primary-light: 239 84% 93%;
+  --primary-dark: 239 84% 50%;
+  --primary-foreground: 0 0% 100%;
+}
+.dark[data-color="indigo"] {
+  --primary: 239 84% 74%;
+  --primary-light: 239 84% 18%;
+  --primary-dark: 239 84% 82%;
+  --primary-foreground: 20 10% 6%;
+}
+
+/* ========== GLOBAL STYLES ========== */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 3px;
+}
+
+/* Grain texture animation */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10%  { transform: translate(-5%, -10%); }
+  30%  { transform: translate(3%, -15%); }
+  50%  { transform: translate(12%, 9%); }
+  70%  { transform: translate(9%, 4%); }
+  90%  { transform: translate(-1%, 7%); }
+}
+@utility animate-grain {
+  animation: grain 8s steps(10) infinite;
 }
